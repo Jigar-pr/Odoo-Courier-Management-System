@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+
+    <record id="customer_agent_performance_report_view_graph_list" model="ir.ui.view">
+        <field name="name">customer.agent.performance.view.graph.list</field>
+        <field name="model">customer.complaint.report</field>
+        <field name="arch" type="xml">
+            <list action="action_open_customer_complaint_report" type="object">
+                <field name='ticket_number'/>
+                <field name='booking_id'/>
+                <field name='agent_id'/>
+                <field name='complaint_category'/>
+            </list>
+        </field>
+    </record>
+
+    <record id="customer_agent_performance_report_view_graph" model="ir.ui.view">
+        <field name="name">customer.agent.performance.view.graph</field>
+        <field name="model">customer.complaint.report</field>
+        <field name="arch" type="xml">
+            <graph>
+                <field name='assigned_to'/>
+            </graph>
+        </field>
+    </record>
+    
+    <record id="customer_agent_performance_report_view_pivot" model="ir.ui.view">
+        <field name="name">customer.agent.performance.view.pivot</field>
+        <field name="model">customer.complaint.report</field>
+        <field name="arch" type="xml">
+            <pivot>
+                <field name='status' type="col"/>
+                <field name='complaint_category' type="col"/>
+                <field name='assigned_to' type="row"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="customer_agent_performance_report_view_action" model="ir.actions.act_window">
+        <field name="name">Agents Performance</field>
+        <field name="res_model">customer.complaint.report</field>
+        <field name="view_mode">graph,pivot</field>
+    </record>
+
+</odoo>

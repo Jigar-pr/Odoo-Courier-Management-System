@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="cms_root_menu" name="Courier Management">
+        <menuitem id="booking_menu" name="Booking" sequence="1">
+            <menuitem id="courier_booking_menu" name="Bookings" action="courier_booking_action" groups="courier_group_admin,courier_group_employee"
+                sequence="1" />
+            <menuitem id="delivery_agent_menu" name="Delivery Agents" action="delivery_agent_action"
+                sequence="2" />
+            <menuitem id="customer_complaint_menu" name="New Complaint"
+                action="customer_complaint_action" groups="courier_group_admin,courier_group_employee,courier_group_customer"
+                sequence="4" />
+            <menuitem id="customer_show_complaints" name="Show Complaints"
+                action="customer_show_complaint_action" groups="courier_group_admin,courier_group_employee,courier_group_customer"
+                sequence="3" />
+        </menuitem>
+
+        <menuitem id="tracking_menu" name="Tracking" action="courier_tracking_action" sequence="2" />
+
+        <menuitem id="complaint_menu" name="Complaints"
+            action="customer_show_complaint_admin_action" sequence="3" groups="courier_group_admin,courier_group_employee"/>
+        
+        <menuitem id="reports_menu" name="Reports"  sequence="4" groups="courier_group_admin">
+            <menuitem id="shipping_mode_report_menu" name="Shipping Mode" action="shipping_mode_report_action"/>
+            <menuitem id="shipping_route_report_menu" name="Shipping Route" action="shipping_route_report_action" />
+            <menuitem id="customer_complaint_status_report_menu" name="Complaint Status" action="cutomer_complaint_status_report_action"/>
+            <menuitem id="customer_complaint_type_report_menu" name="Complaint Type" action="cutomer_complaint_type_report_action"/>
+            <menuitem id="agent_report_menu" name="Agent Performance" action="cutomer_complaint_type_report_action"/>
+        </menuitem>
+
+        <menuitem id="configuration_menu" name="Configuration" sequence="5">
+            <menuitem id="shipping_menu" name="Shipping">
+                <menuitem id="shipping_mode_menu" name="Modes" action="shipping_mode_action" />
+                <menuitem id="shipping_route_menu" name="Routes" action="shipping_route_action" />
+            </menuitem>
+        </menuitem>
+    </menuitem>
+
+
+</odoo>

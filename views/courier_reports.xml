@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="delivery_stat_action" model="ir.actions.act_window">
+        <field name="name">Courier Booking Reports</field>
+        <field name="res_model">courier.booking</field>
+        <field name="view_mode">graph</field>
+    </record>
+
+
+    <record id="courier_booking_view_graph" model="ir.ui.view">
+        <field name="name">courier.booking.view.graph</field>
+        <field name="model">courier.booking</field>
+        <field name="arch" type="xml">
+            <graph type="bar">
+                <field name="selected_mode_id" type="row" />
+                <field name="route_id" />
+            </graph>
+        </field>
+    </record>
+
+</odoo>

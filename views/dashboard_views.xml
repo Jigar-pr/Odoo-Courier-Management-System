@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="courier_dashboard_action" model="ir.actions.act_window">
+        <field name="name">Courier Dahsboard</field>
+        <field name="res_model">courier.dashboard</field>
+        <field name="view_mode">kanban</field>
+    </record>
+
+    <record id="courier_dashboard_view_kanban" model="ir.ui.view">
+        <field name="name">courier.dashboard.view.kanban</field>
+        <field name="model">courier.dashboard</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <templates>
+                    <t t-name="kanban-box">
+                        
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+</odoo>

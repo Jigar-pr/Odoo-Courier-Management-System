@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+
+    <record id="courier_tracking_action" model="ir.actions.act_window">
+        <field name="name">Courier Tracking</field>
+        <field name="res_model">courier.tracking</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="courier_tracking_view_list" model="ir.ui.view">
+        <field name="name">courier.tracking.view.list</field>
+        <field name="model">courier.tracking</field>
+        <field name="arch" type="xml">
+            <list create="0">
+                <field name="tracking_id" />
+                <field name="booking_id" />
+                <field name="timestamp" />
+                <field name="notes" />
+            </list>
+        </field>
+    </record>
+
+    <record id="courier_tracking_view_form" model="ir.ui.view">
+        <field name="name">couriertracking.view.form</field>
+        <field name="model">courier.tracking</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_pickup" type="object" string="Pick Up" class="oe_highlight"
+                        invisible="status != 'invoiced'"
+                        groups="gt_courier_management_system.courier_group_delivery_agent,gt_courier_management_system.courier_group_admin,gt_courier_management_system.courier_group_employee" />
+                    <button name="action_intransit" type="object" string="In-Transit"
+                        class="oe_highlight"
+                        groups="gt_courier_management_system.courier_group_delivery_agent,gt_courier_management_system.courier_group_admin,gt_courier_management_system.courier_group_employee"
+                        invisible="status != 'picked'" />
+                    <button name="action_out_for_delivery" type="object" string="Out For Delivery"
+                        class="oe_highlight"
+                        groups="gt_courier_management_system.courier_group_delivery_agent,gt_courier_management_system.courier_group_admin,gt_courier_management_system.courier_group_employee"
+                        invisible="status != 'in_transit'" />
+                    <button name="action_delivered_info" type="object" string="Delivered"
+                        class="oe_highlight" invisible="status != 'out_for_delivery'"
+                        groups="gt_courier_management_system.courier_group_delivery_agent,gt_courier_management_system.courier_group_admin,gt_courier_management_system.courier_group_employee" />
+                    <button name="action_returned" type="object" string="Returned"
+                        class="oe_highlight" invisible="status != 'delivered'"
+                        groups="gt_courier_management_system.courier_group_customer" />
+                    <button name="action_create_complaint" string="Complaint" type="object"
+                        class="oe_highlight" invisible="status != 'delivered'"
+                        groups="gt_courier_management_system.courier_group_customer" />
+                    <field name="status" widget="statusbar"
+                        statusbar_visible="picked,in_transit,out_for_delivery,delivered" />
+                </header>
+                <sheet>
+                    <h1>
+                        <field name="tracking_id" readonly="1" />
+                    </h1>
+                    <group>
+                        <field name="booking_id" readonly="1" options="{'no_open': True}" />
+                        <field name="delivery_agent" readonly="1" />
+                        <field name="timestamp" readonly="1" />
+                        <field name="notes" />
+                        <!-- <field name="status" /> -->
+                    </group>
+                </sheet>
+                <chatter />
+            </form>
+        </field>
+    </record>
+
+
+</odoo>

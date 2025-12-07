@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="assign_delivery_partner_action" model="ir.actions.act_window">
+        <field name="name">Assign Delivery Partner</field>
+        <field name="res_model">assign.delivery.partner</field>
+        <field name="view_mode">form</field>
+    </record>
+
+    <record id="assign_delivery_partner_view_form" model="ir.ui.view">
+        <field name="name">assign.delivery.partner.view.form</field>
+        <field name="model">assign.delivery.partner</field>
+        <field name="arch" type="xml">
+            <form string="">
+                <sheet>
+                    <group>
+                        <field name="partner_id" string="Delivery Agent" />
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="update_booking" string="Confirm" type="object" class="oe_highlight" />
+                    <button special="cancel" type="object" string="Discard" />
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

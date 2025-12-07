@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="customer_complaint_status_report_view_graph_list" model="ir.ui.view">
+        <field name="name">customer.complaint.status.view.graph.list</field>
+        <field name="model">customer.complaint.report</field>
+        <field name="arch" type="xml">
+            <list action="action_open_customer_complaint_report" type="object">
+                <field name='ticket_number'/>
+                <field name='booking_id'/>
+                <!-- <field name='sender_id'/> -->
+                <!-- <field name='agent_id'/> -->
+                <field name='assigned_to'/>
+                <field name='complaint_category'/>
+            </list>
+        </field>
+    </record>
+
+    <record id="customer_complaint_status_view_pivot" model="ir.ui.view">
+        <field name="name">customer.complaint.status.view.pivot</field>
+        <field name="model">customer.complaint.report</field>
+        <field name="arch" type="xml">
+            <pivot>
+                <field name="status" type="row" />
+            </pivot>
+        </field>
+    </record>
+
+    <record id="customer_complaint_status_report_view_graph" model="ir.ui.view">
+        <field name="name">customer.complaint.status.report.view.graph</field>
+        <field name="model">customer.complaint.report</field>
+        <field name="arch" type="xml">
+            <graph type="bar" stacked="0">
+                <field name="status" />
+            </graph>
+        </field>
+    </record>
+
+    <record id="cutomer_complaint_status_report_action" model="ir.actions.act_window">
+        <field name="name">Cusomter Complaint Status Report</field>
+        <field name="res_model">customer.complaint.report</field>
+        <field name="view_mode">graph,pivot</field>
+        <field name="help">This report provides information about complaint status.</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="shipping_route_report_view_list" model="ir.ui.view">
+        <field name="name">shipping.route.report.view.list</field>
+        <field name="model">shipping.route.report</field>
+        <field name="arch" type="xml">
+            <list action="action_open_courier_booking" type="object">
+                <field name="booking_id" />
+                <field name="sender_id" />
+                <field name="reciver_id" />
+                <field name="reciver_id" />
+                <field name="delivery_estimated_days" />
+                <field name="cost" />
+                <field name="currency_id" column_invisible="1" />
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="shipping_route_report_view_pivot" model="ir.ui.view">
+        <field name="name">shipping.route.report.view.pivot</field>
+        <field name="model">shipping.route.report</field>
+        <field name="arch" type="xml">
+            <pivot string="Shipping Route Report">
+                <field name="mode_id" type="row" />
+                <field name="route_id" type="col" />
+            </pivot>
+        </field>
+    </record>
+
+    <record id="shipping_route_report_view_graph" model="ir.ui.view">
+        <field name="name">shipping.route.report.view.graph</field>
+        <field name="model">shipping.route.report</field>
+        <field name="arch" type="xml">
+            <graph type="bar">
+                <field name="mode_id" type="row"/>
+                <field name="route_id"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="shipping_route_report_action" model="ir.actions.act_window">
+        <field name="name">Shipping Route Report</field>
+        <field name="res_model">shipping.route.report</field>
+        <field name="view_mode">graph,pivot</field>
+    </record>
+
+</odoo>

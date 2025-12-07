@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="shipping_mode_report_view_list" model="ir.ui.view">
+        <field name="name">shipping.mode.report.view.list</field>
+        <field name="model">shipping.mode.report</field>
+        <field name="arch" type="xml">
+            <list type="object" action="action_open_courier_booking">
+                <field name="booking_id" />
+                <field name="mode_id" />
+                <field name="sender_id" />
+                <field name="reciver_id" />
+                <field name="cost" />
+                <field name="currency_id" column_invisible="1"/>
+                <field name="delivery_estimated_days" />
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="shipping_mode_report_view_pivot" model="ir.ui.view">
+        <field name="name">shipping.mode.report.view.pivot</field>
+        <field name="model">shipping.mode.report</field>
+        <field name="arch" type="xml">
+            <pivot>
+                <field name="state" type="col" />
+                <field name="mode_id" type="row" />
+            </pivot>
+        </field>
+    </record>
+
+    <record id="shipping_mode_report_view_graph" model="ir.ui.view">
+        <field name="name">shipping.mode.report.view.graph</field>
+        <field name="model">shipping.mode.report</field>
+        <field name="arch" type="xml"> 
+            <graph type="bar" stacked="0" sample="1">
+                <field name="mode_id" />
+            </graph>
+        </field>
+    </record>
+
+    <record id="shipping_mode_report_action" model="ir.actions.act_window">
+        <field name="name">Shipping Mode Report</field>
+        <field name="res_model">shipping.mode.report</field>
+        <field name="view_mode">graph,pivot</field>
+        <field name="help">This report provides information about shipping modes.</field>
+    </record>
+
+</odoo>

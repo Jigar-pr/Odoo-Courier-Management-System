@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="delivery_agent_action" model="ir.actions.act_window">
+        <field name="name">Delivery Agent</field>
+        <field name="res_model">delivery.agent</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="delivery_agent_view_list" model="ir.ui.view">
+        <field name="name">delivery.agent.view.list</field>
+        <field name="model">delivery.agent</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="name" />
+                <field name="user_id" />
+                <field name="is_available" />
+            </list>
+        </field>
+    </record>
+
+</odoo>

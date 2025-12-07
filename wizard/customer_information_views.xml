@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="customer_information_action" model="ir.actions.act_window">
+        <field name="name">Customer Information</field>
+        <field name="res_model">customer.information</field>
+        <field name="view_mode">form</field>
+    </record>
+
+    <record id="customer_information_view_form" model="ir.ui.view">
+        <field name="name">customer.information.view.form</field>
+        <field name="model">customer.information</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="customer_id" />
+                        <field name="delivery_proof"/>
+                        <field name="signeture" widget="signature"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="update_courier_booking" type="object" string="Submit" class="oe_highlight"/>
+                    <button special="cancel" type="object" string="Discard" />
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>
