@@ -29,24 +29,24 @@
                 <header>
                     <button name="action_pickup" type="object" string="Pick Up" class="oe_highlight"
                         invisible="status != 'invoiced'"
-                        groups="gt_courier_management_system.courier_group_delivery_agent,gt_courier_management_system.courier_group_admin,gt_courier_management_system.courier_group_employee" />
+                        groups="courier_management_system.courier_group_delivery_agent,courier_management_system.courier_group_admin,courier_management_system.courier_group_employee" />
                     <button name="action_intransit" type="object" string="In-Transit"
                         class="oe_highlight"
-                        groups="gt_courier_management_system.courier_group_delivery_agent,gt_courier_management_system.courier_group_admin,gt_courier_management_system.courier_group_employee"
+                        groups="courier_management_system.courier_group_delivery_agent,courier_management_system.courier_group_admin,courier_management_system.courier_group_employee"
                         invisible="status != 'picked'" />
                     <button name="action_out_for_delivery" type="object" string="Out For Delivery"
                         class="oe_highlight"
-                        groups="gt_courier_management_system.courier_group_delivery_agent,gt_courier_management_system.courier_group_admin,gt_courier_management_system.courier_group_employee"
+                        groups="courier_management_system.courier_group_delivery_agent,courier_management_system.courier_group_admin,courier_management_system.courier_group_employee"
                         invisible="status != 'in_transit'" />
                     <button name="action_delivered_info" type="object" string="Delivered"
                         class="oe_highlight" invisible="status != 'out_for_delivery'"
-                        groups="gt_courier_management_system.courier_group_delivery_agent,gt_courier_management_system.courier_group_admin,gt_courier_management_system.courier_group_employee" />
+                        groups="courier_management_system.courier_group_delivery_agent,courier_management_system.courier_group_admin,courier_management_system.courier_group_employee" />
                     <button name="action_returned" type="object" string="Returned"
                         class="oe_highlight" invisible="status != 'delivered'"
-                        groups="gt_courier_management_system.courier_group_customer" />
+                        groups="courier_management_system.courier_group_customer" />
                     <button name="action_create_complaint" string="Complaint" type="object"
                         class="oe_highlight" invisible="status != 'delivered'"
-                        groups="gt_courier_management_system.courier_group_customer" />
+                        groups="courier_management_system.courier_group_customer" />
                     <field name="status" widget="statusbar"
                         statusbar_visible="picked,in_transit,out_for_delivery,delivered" />
                 </header>

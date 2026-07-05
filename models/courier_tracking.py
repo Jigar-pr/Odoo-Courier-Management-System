@@ -89,7 +89,7 @@ class CourierTracking(models.Model):
             "views": [
                 (
                     self.env.ref(
-                        "gt_courier_management_system.customer_complaint_view_form"
+                        "courier_management_system.customer_complaint_view_form"
                     ).id,
                     "form",
                 )

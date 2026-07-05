@@ -1,6 +1,6 @@
 {
     "name": "Courier Management System",
-    "version": "1.0",
+    "version": "18.0",
     "category": "Courier Management",
     "summary": "Manage courier services and deliveries",
     "depends": ["base", "stock", 'sale', 'account', 'contacts', 'base_address_extended', 'mail'],

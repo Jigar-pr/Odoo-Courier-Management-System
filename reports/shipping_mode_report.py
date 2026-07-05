@@ -14,7 +14,7 @@ class ShippingModeReport(models.Model):
         comodel_name="res.partner", readonly=True, required=True
     )
     reciver_id = fields.Many2one(comodel_name="res.partner", readonly=True)
-        cost = fields.Monetary(readonly=True)
+    cost = fields.Monetary(readonly=True)
     currency_id = fields.Many2one(
         comodel_name="res.currency",
         default=lambda self: self.env.user.company_id.currency_id.id,
